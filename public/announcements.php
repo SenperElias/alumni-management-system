@@ -32,450 +32,453 @@ if (!$result) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
+ <!DOCTYPE html>
+ <html lang="en">
 
-<head>
+ <head>
 
-    <meta charset="UTF-8">
+     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Announcements |
-        <?= e(SITE_NAME) ?>
-    </title>
+     <title>
+         Announcements |
+         <?= e(SITE_NAME) ?>
+     </title>
 
-    <link
-        rel="stylesheet"
-        href="assets/css/style.css"
-    >
+     <link rel="stylesheet" href="assets/css/style.css">
 
-    <style>
+     <style>
+     * {
+         box-sizing: border-box;
+     }
 
-        * {
-            box-sizing: border-box;
-        }
+     body {
+         margin: 0;
+         font-family:
+             Arial,
+             Helvetica,
+             sans-serif;
+         color: #3f2a20;
+         background: #ffffff;
+     }
 
-        body {
-            margin: 0;
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-            color: #3f2a20;
-            background: #ffffff;
-        }
+     a {
+         text-decoration: none;
+     }
 
-        a {
-            text-decoration: none;
-        }
-
-        /* =====================================================
+     /* =====================================================
            NAVBAR
         ====================================================== */
 
-        .public-navbar {
-            width: 100%;
-            background: #ffffff;
-            border-bottom: 1px solid #eeeeee;
-            padding: 16px 6%;
+     /* =========================================
+           NAVIGATION
+           ========================================= */
+     .public-navbar {
+         width: 100%;
+         min-height: 74px;
+         padding: 12px 5%;
+         background: #ffffff;
+         border-bottom: 1px solid var(--border);
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 16px;
+         position: sticky;
+         top: 0;
+         z-index: 1000;
+     }
 
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+     .public-brand {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         flex-shrink: 0;
+     }
 
-            position: sticky;
-            top:0;
-            z-index: 1000;
-        }
+     .public-logo {
+         width: 44px;
+         height: 44px;
+         border-radius: 10px;
+         overflow: hidden;
+         background: var(--cream);
+         flex-shrink: 0;
+     }
 
-        .public-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+     .public-logo img {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+     }
 
-        .public-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
+     .public-brand strong {
+         display: block;
+         color: var(--dark-brown);
+         font-size: 16px;
+         line-height: 1.2;
+     }
 
-            background: #7a4b2a;
-            color: #ffffff;
+     .public-brand span {
+         display: block;
+         color: var(--muted);
+         font-size: 11px;
+         margin-top: 2px;
+     }
 
-            display: flex;
-            align-items: center;
-            justify-content: center;
+     .public-nav {
+         display: flex;
+         align-items: center;
+         justify-content: flex-end;
+         gap: 16px;
+         flex-wrap: nowrap;
+     }
 
-            font-weight: 800;
-        }
+     .public-nav a {
+         color: var(--text);
+         font-size: 13px;
+         font-weight: 600;
+         white-space: nowrap;
+         transition: color 0.2s ease, background-color 0.2s ease;
+     }
 
-        .public-brand strong {
-            display: block;
-            color: #4a2c1d;
-            font-size: 17px;
-        }
+     .public-nav a:hover {
+         color: var(--primary-brown);
+     }
 
-        .public-brand span {
-            display: block;
-            color: #888888;
-            font-size: 12px;
-            margin-top: 2px;
-        }
+     .public-nav .login-button {
+         background: #7a4b2a;
+         color: #ffffff;
+         padding: 9px 18px;
+         border-radius: 7px;
+         margin-left: 4px;
+     }
 
-        .public-nav {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
+     .public-nav .login-button:hover {
+         background: var(--dark-brown);
+         color: #ffffff;
+     }
 
-        .public-nav a {
-            color: #555555;
-            font-size: 14px;
-            font-weight: 600;
-        }
 
-        .public-nav a:hover {
-            color: #7a4b2a;
-        }
-
-        .public-nav a.active {
-            color: #7a4b2a;
-        }
-
-        .login-button {
-            background: #7a4b2a !important;
-            color: #ffffff !important;
-
-            padding: 10px 17px;
-            border-radius: 8px;
-        }
-
-        /* =====================================================
+     /* =====================================================
            PAGE HEADER
         ====================================================== */
 
-        .page-header {
-            background: #f8f5f2;
-            padding: 65px 8%;
-            text-align: center;
-        }
+     .page-header {
+         background: #f8f5f2;
+         padding: 65px 8%;
+         text-align: center;
+     }
 
-        .page-header h1 {
-            margin: 0 0 12px;
-            color: #4a2c1d;
-            font-size: 40px;
-        }
+     .page-header h1 {
+         margin: 0 0 12px;
+         color: #4a2c1d;
+         font-size: 40px;
+     }
 
-        .page-header p {
-            max-width: 650px;
-            margin: 0 auto;
-            color: #777777;
-            line-height: 1.7;
-        }
+     .page-header p {
+         max-width: 650px;
+         margin: 0 auto;
+         color: #777777;
+         line-height: 1.7;
+     }
 
-        /* =====================================================
+     /* =====================================================
            ANNOUNCEMENTS
         ====================================================== */
 
-        .announcements-section {
-            padding: 65px 8%;
-            min-height: 450px;
-        }
+     .announcements-section {
+         padding: 65px 8%;
+         min-height: 450px;
+     }
 
-        .announcements-container {
-            max-width: 950px;
-            margin: 0 auto;
-        }
-.announcement-card {
-            background: #ffffff;
-            border: 1px solid #eeeeee;
-            border-radius: 14px;
+     .announcements-container {
+         max-width: 950px;
+         margin: 0 auto;
+     }
 
-            padding: 25px;
-            margin-bottom: 20px;
+     .announcement-card {
+         background: #ffffff;
+         border: 1px solid #eeeeee;
+         border-radius: 14px;
 
-            box-shadow:
-                0 5px 20px
-                rgba(0, 0, 0, 0.04);
-        }
+         padding: 25px;
+         margin-bottom: 20px;
 
-        .announcement-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
+         box-shadow:
+             0 5px 20px rgba(0, 0, 0, 0.04);
+     }
 
-            gap: 20px;
-            margin-bottom: 12px;
-        }
+     .announcement-top {
+         display: flex;
+         justify-content: space-between;
+         align-items: flex-start;
 
-        .announcement-card h2 {
-            margin: 0;
-            color: #4a2c1d;
-            font-size: 23px;
-        }
+         gap: 20px;
+         margin-bottom: 12px;
+     }
 
-        .announcement-category {
-            display: inline-block;
+     .announcement-card h2 {
+         margin: 0;
+         color: #4a2c1d;
+         font-size: 23px;
+     }
 
-            padding: 5px 10px;
-            border-radius: 6px;
+     .announcement-category {
+         display: inline-block;
 
-            background: #f3ebe5;
-            color: #7a4b2a;
+         padding: 5px 10px;
+         border-radius: 6px;
 
-            font-size: 12px;
-            font-weight: 700;
+         background: #f3ebe5;
+         color: #7a4b2a;
 
-            white-space: nowrap;
-        }
+         font-size: 12px;
+         font-weight: 700;
 
-        .announcement-meta {
-            color: #888888;
-            font-size: 13px;
-            margin-bottom: 18px;
-        }
+         white-space: nowrap;
+     }
 
-        .announcement-content {
-            color: #555555;
-            line-height: 1.8;
-            font-size: 15px;
-        }
+     .announcement-meta {
+         color: #888888;
+         font-size: 13px;
+         margin-bottom: 18px;
+     }
 
-        .announcement-audience {
-            margin-top: 18px;
-            padding-top: 15px;
+     .announcement-content {
+         color: #555555;
+         line-height: 1.8;
+         font-size: 15px;
+     }
 
-            border-top: 1px solid #eeeeee;
+     .announcement-audience {
+         margin-top: 18px;
+         padding-top: 15px;
 
-            color: #777777;
-            font-size: 13px;
-        }
+         border-top: 1px solid #eeeeee;
 
-        .announcement-audience strong {
-            color: #5f3921;
-        }
+         color: #777777;
+         font-size: 13px;
+     }
 
-        /* =====================================================
+     .announcement-audience strong {
+         color: #5f3921;
+     }
+
+     /* =====================================================
            EMPTY STATE
         ====================================================== */
 
-        .empty-state {
-            text-align: center;
-            padding: 70px 20px;
-            color: #777777;
-        }
+     .empty-state {
+         text-align: center;
+         padding: 70px 20px;
+         color: #777777;
+     }
 
-        .empty-state-icon {
-            font-size: 45px;
-            margin-bottom: 15px;
-        }
+     .empty-state-icon {
+         font-size: 45px;
+         margin-bottom: 15px;
+     }
 
-        .empty-state h2 {
-            margin: 0 0 10px;
-            color: #4a2c1d;
-        }
+     .empty-state h2 {
+         margin: 0 0 10px;
+         color: #4a2c1d;
+     }
 
-        .empty-state p {
-            margin: 0;
-            line-height: 1.6;
-        }
+     .empty-state p {
+         margin: 0;
+         line-height: 1.6;
+     }
 
-        /* =====================================================
+     /* =====================================================
            FOOTER
         ====================================================== */
 
-        .public-footer {
-            background: #3d271b;
-            color: #ffffff;
-            padding: 35px 8%;
-        }
+     .public-footer {
+         background: #3d271b;
+         color: #ffffff;
+         padding: 35px 8%;
+     }
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
+     .footer-content {
+         display: flex;
+         justify-content: space-between;
+         gap: 30px;
+         flex-wrap: wrap;
+     }
 
-        .footer-content strong {
-            font-size: 17px;
-        }
+     .footer-content strong {
+         font-size: 17px;
+     }
 
-        .footer-content p {
-            color: #d7cbc3;
-            font-size: 13px;
-        }
+     .footer-content p {
+         color: #d7cbc3;
+         font-size: 13px;
+     }
 
-        .footer-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+     .footer-links {
+         display: flex;
+         gap: 18px;
+         flex-wrap: wrap;
+     }
 
-        .footer-links a {
-            color: #eaded6;
-            font-size: 13px;
-        }
+     .footer-links a {
+         color: #eaded6;
+         font-size: 13px;
+     }
 
-        .footer-links a:hover {
-            color: #ffffff;
-        }
+     .footer-links a:hover {
+         color: #ffffff;
+     }
 
-        .copyright {
-            border-top: 1px solid
-                rgba(255,255,255,0.15);
+     .copyright {
+         border-top: 1px solid rgba(255, 255, 255, 0.15);
 
-            margin-top: 25px;
-            padding-top: 18px;
+         margin-top: 25px;
+         padding-top: 18px;
 
-            color: #c9bbb2;
-            font-size: 12px;
-        }
+         color: #c9bbb2;
+         font-size: 12px;
+     }
 
-        /* =====================================================
+     /* =====================================================
            MOBILE
         ====================================================== */
 
-        @media (max-width: 700px) {
+     @media (max-width: 700px) {
 
-            .public-navbar {
-                flex-direction: column;
-                gap: 15px;
-            }
+         .public-navbar {
+             flex-direction: column;
+             gap: 15px;
+         }
 
-            .public-nav {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
+         .public-nav {
+             flex-wrap: wrap;
+             justify-content: center;
+             gap: 15px;
+         }
 
-            .page-header {
-                padding: 50px 7%;
-            }
+         .page-header {
+             padding: 50px 7%;
+         }
 
-            .page-header h1 {
-                font-size: 32px;
-            }
+         .page-header h1 {
+             font-size: 32px;
+         }
 
-            .announcements-section {
-                padding: 50px 7%;
-            }
+         .announcements-section {
+             padding: 50px 7%;
+         }
 
-            .announcement-top {
-                flex-direction: column;
-                gap: 10px;
-            }
+         .announcement-top {
+             flex-direction: column;
+             gap: 10px;
+         }
 
-            .announcement-category {
-                align-self: flex-start;
-            }
+         .announcement-category {
+             align-self: flex-start;
+         }
 
-        }
+     }
+     </style>
 
-    </style>
+ </head>
 
-</head>
-
-<body>
-<!-- =========================================================
+ <body>
+     <!-- =========================================================
      NAVIGATION
 ========================================================== -->
 
-<header class="public-navbar">
+     <header class="public-navbar">
 
-    <div class="public-brand">
+         <div class="public-brand">
 
-               <div class="public-logo">
-            <img src="/almuni-management-system/assets/img/college-logo.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
-        </div>
+             <div class="public-logo">
+                 <img src="/almuni-management-system/assets/img/college-logo.jpg" alt="Logo"
+                     style="width: 100%; height: 100%; object-fit: cover;">
+             </div>
 
-        <div>
-        <div>
+             <div>
+                 <div>
 
-            <strong>
-                Alumni System
-            </strong>
+                     <strong>
+                         Alumni System
+                     </strong>
 
-            <span>
-                Taferi Mekonnen Polytechnic Technical College
-            </span>
+                     <span>
+                         Taferi Mekonnen Polytechnic Technical College
+                     </span>
 
-        </div>
+                 </div>
 
-    </div>
-<nav class="public-nav">
-    <a href="index.php">Home</a>
-    <a href="index.php#about">About</a>
-    <a href="index.php#services">Services</a>
-    <a href="gallery.php">Gallery</a>
-    <a href="success-stories.php">Success Stories</a>
-    <a href="announcements.php">Announcements</a>
-    <a href="contact.php">Contact</a>
-    <a href="check_inquiry.php">Check Inquiry</a>
-    <a href="../auth/login.php" class="login-button">Login</a>
-</nav>
+             </div>
+             <nav class="public-nav">
+                 <a href="index.php">Home</a>
+                 <a href="index.php#about">About</a>
+                 <a href="index.php#services">Services</a>
+                 <a href="gallery.php">Gallery</a>
+                 <a href="success-stories.php">Success Stories</a>
+                 <a href="announcements.php">Announcements</a>
+                 <a href="contact.php">Contact</a>
+                 <a href="check_inquiry.php">Check Inquiry</a>
+                 <a href="../auth/login.php" class="login-button">Login</a>
+             </nav>
 
-</header>
+     </header>
 
 
-<!-- =====================================================
+     <!-- =====================================================
      PAGE HEADER
 ====================================================== -->
 
-<section class="page-header">
+     <section class="page-header">
 
-    <h1>
-        Public Announcements
-    </h1>
+         <h1>
+             Public Announcements
+         </h1>
 
-    <p>
-        Stay informed about important news,
-        updates, activities, and announcements
-        from Taferi Mekonnen Polytechnic Technical College.
-    </p>
+         <p>
+             Stay informed about important news,
+             updates, activities, and announcements
+             from Taferi Mekonnen Polytechnic Technical College.
+         </p>
 
-</section>
+     </section>
 
 
-<!-- =====================================================
+     <!-- =====================================================
      ANNOUNCEMENTS
 ====================================================== -->
 
-<section class="announcements-section">
+     <section class="announcements-section">
 
-    <div class="announcements-container">
+         <div class="announcements-container">
 
-        <?php if ($result->num_rows > 0): ?>
+             <?php if ($result->num_rows > 0): ?>
 
-            <?php while ($announcement = $result->fetch_assoc()): ?>
+             <?php while ($announcement = $result->fetch_assoc()): ?>
 
-                <article class="announcement-card">
+             <article class="announcement-card">
 
-                    <div class="announcement-top">
+                 <div class="announcement-top">
 
-                        <h2>
-                            <?= e($announcement["title"]) ?>
-                        </h2>
+                     <h2>
+                         <?= e($announcement["title"]) ?>
+                     </h2>
 
-                        <?php if (!empty($announcement["category"])): ?>
+                     <?php if (!empty($announcement["category"])): ?>
 
-                            <span class="announcement-category">
-                                <?= e($announcement["category"]) ?>
-                            </span>
+                     <span class="announcement-category">
+                         <?= e($announcement["category"]) ?>
+                     </span>
 
-                        <?php endif; ?>
+                     <?php endif; ?>
 
-                    </div>
+                 </div>
 
 
-                    <div class="announcement-meta">
+                 <div class="announcement-meta">
 
-                        <?php
+                     <?php
 
                         $published_date =
                             $announcement["published_at"]
@@ -494,135 +497,91 @@ if (!$result) {
 
                         ?>
 
-                    </div>
+                 </div>
 
 
-                    <div class="announcement-content">
+                 <div class="announcement-content">
 
-                        <?= nl2br(
+                     <?= nl2br(
                             e($announcement["content"])
                         ) ?>
 
-                    </div>
+                 </div>
 
 
-                    <?php if (!empty($announcement["audience"])): ?>
+                 <?php if (!empty($announcement["audience"])): ?>
 
-                        <div class="announcement-audience">
+                 <div class="announcement-audience">
 
-                            <strong>
-                                Audience:
-                            </strong>
+                     <strong>
+                         Audience:
+                     </strong>
 
-                            <?= e(
+                     <?= e(
                                 $announcement["audience"]
                             ) ?>
 
-                        </div>
+                 </div>
 
-                    <?php endif; ?>
+                 <?php endif; ?>
 
-                </article>
+             </article>
 
-            <?php endwhile; ?>
+             <?php endwhile; ?>
 
-        <?php else: ?>
+             <?php else: ?>
 
-            <div class="empty-state">
+             <div class="empty-state">
 
-                <div class="empty-state-icon">
-                    📢
-                </div>
+                 <div class="empty-state-icon">
+                     📢
+                 </div>
 
-                <h2>
-                    No Announcements Available
-                </h2>
- <p>
-                    There are currently no published
-                    announcements. Please check back later.
-                </p>
+                 <h2>
+                     No Announcements Available
+                 </h2>
+                 <p>
+                     There are currently no published
+                     announcements. Please check back later.
+                 </p>
 
-            </div>
+             </div>
 
-        <?php endif; ?>
+             <?php endif; ?>
 
-    </div>
+         </div>
 
-</section>
-
-
-<!-- =====================================================
-     FOOTER
-====================================================== -->
-
-<footer class="public-footer">
-
-    <div class="footer-content">
-
-        <div>
-
-            <strong>
-                Alumni Management System
-            </strong>
-
-            <p>
-                Taferi Mekonnen Polytechnic Technical College
-            </p>
-
-        </div>
+     </section>
 
 
-        <div class="footer-links">
+     <!-- FOOTER -->
+     <footer class="public-footer">
+         <div class="footer-content">
+             <div>
+                 <strong>Alumni Management System</strong>
+                 <p>Taferi Mekonnen Polytechnic Technical College</p>
+             </div>
 
-            <a href="index.php">
-                Home
-            </a>
+             <div class="footer-links">
+                 <a href="index.php">Home</a>
+                 <a href="index.php#about">About</a>
+                 <a href="index.php#services">Services</a>
+                 <a href="gallery.php">Gallery</a>
+                 <a href="success-stories.php">Success Stories</a>
+                 <a href="announcements.php">Announcements</a>
+                 <a href="contact.php">Contact</a>
+                 <a href="check_inquiry.php">Check Inquiry</a>
+                 <a href="../auth/login.php">Login</a>
+             </div>
+         </div>
 
-            <a href="index.php#about">
-                About
-            </a>
-
-            <a href="index.php#services">
-                Services
-            </a>
-
-            <a href="announcements.php">
-                Announcements
-            </a>
-
-            <a href="gallery.php">
-                Gallery
-            </a>
-
-            <a href="success-stories.php">
-                Success Stories
-            </a>
-
-            <a href="contact.php">
-                Contact
-            </a>
-
-            <a href="../auth/login.php">
-                Login
-            </a>
-
-        </div>
-
-    </div>
+         <div class="copyright">
+             &copy; <?= date('Y') ?> Taferi Mekonnen Polytechnic Technical College. All rights reserved.
+         </div>
+     </footer>
 
 
-    <div class="copyright">
 
-        © <?= date("Y") ?>
+ </body>
 
-        Taferi Mekonnen Polytechnic Technical College.
-
-        All rights reserved.
-
-    </div>
-
-</footer>
-
-</body>
-
-</html>
+ </html>

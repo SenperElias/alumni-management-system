@@ -32,551 +32,503 @@ if (!$result) {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
+ <!DOCTYPE html>
+ <html lang="en">
 
-<head>
+ <head>
 
-    <meta charset="UTF-8">
+     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Gallery | <?= e(SITE_NAME) ?>
-    </title>
+     <title>
+         Gallery | <?= e(SITE_NAME) ?>
+     </title>
 
-    <link
-        rel="stylesheet"
-        href="assets/css/style.css"
-    >
+     <link rel="stylesheet" href="assets/css/style.css">
 
-    <style>
+     <style>
+     * {
+         box-sizing: border-box;
+     }
 
-        * {
-            box-sizing: border-box;
-        }
+     body {
+         margin: 0;
+         font-family:
+             Arial,
+             Helvetica,
+             sans-serif;
+         color: #3f2a20;
+         background: #ffffff;
+     }
 
-        body {
-            margin: 0;
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-            color: #3f2a20;
-            background: #ffffff;
-        }
+     a {
+         text-decoration: none;
+     }
 
-        a {
-            text-decoration: none;
-        }
 
-        /* =====================================================
-           NAVBAR
-        ====================================================== */
+     /* =========================================
+           NAVIGATION
+           ========================================= */
+     .public-navbar {
+         width: 100%;
+         min-height: 74px;
+         padding: 12px 5%;
+         background: #ffffff;
+         border-bottom: 1px solid var(--border);
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 16px;
+         position: sticky;
+         top: 0;
+         z-index: 1000;
+     }
 
-        .public-navbar {
-            width: 100%;
-            background: #ffffff;
-            border-bottom: 1px solid #eeeeee;
-            padding: 16px 6%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-            z-index: 10;
-        }
+     .public-brand {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         flex-shrink: 0;
+     }
 
-        .public-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+     .public-logo {
+         width: 44px;
+         height: 44px;
+         border-radius: 10px;
+         overflow: hidden;
+         background: var(--cream);
+         flex-shrink: 0;
+     }
 
-        .public-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: #7a4b2a;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
+     .public-logo img {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+     }
 
-        .public-brand strong {
-            display: block;
-            color: #4a2c1d;
-            font-size: 17px;
-        }
+     .public-brand strong {
+         display: block;
+         color: var(--dark-brown);
+         font-size: 16px;
+         line-height: 1.2;
+     }
 
-        .public-brand span {
-            display: block;
-            color: #888888;
-            font-size: 12px;
-            margin-top: 2px;
-        }
+     .public-brand span {
+         display: block;
+         color: var(--muted);
+         font-size: 11px;
+         margin-top: 2px;
+     }
 
-        .public-nav {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
+     .public-nav {
+         display: flex;
+         align-items: center;
+         justify-content: flex-end;
+         gap: 16px;
+         flex-wrap: nowrap;
+     }
 
-        .public-nav a {
-            color: #555555;
-            font-size: 14px;
-            font-weight: 600;
-        }
+     .public-nav a {
+         color: var(--text);
+         font-size: 13px;
+         font-weight: 600;
+         white-space: nowrap;
+         transition: color 0.2s ease, background-color 0.2s ease;
+     }
 
-        .public-nav a:hover {
-            color: #7a4b2a;
-        }
+     .public-nav a:hover {
+         color: var(--primary-brown);
+     }
 
-        .public-nav a.active {
-            color: #7a4b2a;
-        }
+     .public-nav .login-button {
+         background: #7a4b2a;
+         color: #ffffff;
+         padding: 9px 18px;
+         border-radius: 7px;
+         margin-left: 4px;
+     }
 
-        .login-button {
-            background: #7a4b2a !important;
-            color: #ffffff !important;
-            padding: 10px 17px;
-            border-radius: 8px;
-        }
+     .public-nav .login-button:hover {
+         background: var(--dark-brown);
+         color: #ffffff;
+     }
 
-        /* =====================================================
+
+     /* =====================================================
            PAGE HEADER
         ====================================================== */
 
-        .gallery-hero {
-            background: #f8f5f2;
-            padding: 70px 8%;
-            text-align: center;
-        }
+     .gallery-hero {
+         background: #f8f5f2;
+         padding: 70px 8%;
+         text-align: center;
+     }
 
-        .gallery-hero h1 {
-            margin: 0 0 12px;
-            color: #4a2c1d;
-            font-size: 42px;
-        }
+     .gallery-hero h1 {
+         margin: 0 0 12px;
+         color: #4a2c1d;
+         font-size: 42px;
+     }
 
-        .gallery-hero p {
-            max-width: 700px;
-            margin: 0 auto;
-            color: #777777;
-            line-height: 1.7;
-        }
+     .gallery-hero p {
+         max-width: 700px;
+         margin: 0 auto;
+         color: #777777;
+         line-height: 1.7;
+     }
 
-        /* =====================================================
+     /* =====================================================
            GALLERY
         ====================================================== */
 
-        .gallery-section {
-            padding: 70px 8%;
-        }
- .gallery-grid {
-            display: grid;
-            grid-template-columns:
-                repeat(3, minmax(0, 1fr));
-            gap: 25px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+     .gallery-section {
+         padding: 70px 8%;
+     }
 
-        .gallery-card {
-            background: #ffffff;
-            border: 1px solid #eeeeee;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow:
-                0 5px 20px
-                rgba(0, 0, 0, 0.05);
-        }
+     .gallery-grid {
+         display: grid;
+         grid-template-columns:
+             repeat(3, minmax(0, 1fr));
+         gap: 25px;
+         max-width: 1200px;
+         margin: 0 auto;
+     }
 
-        .gallery-image {
-            width: 100%;
-            height: 230px;
-            object-fit: cover;
-            display: block;
-        }
+     .gallery-card {
+         background: #ffffff;
+         border: 1px solid #eeeeee;
+         border-radius: 14px;
+         overflow: hidden;
+         box-shadow:
+             0 5px 20px rgba(0, 0, 0, 0.05);
+     }
 
-        .gallery-placeholder {
-            width: 100%;
-            height: 230px;
-            background: #f3ebe5;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 45px;
-        }
+     .gallery-image {
+         width: 100%;
+         height: 230px;
+         object-fit: cover;
+         display: block;
+     }
 
-        .gallery-content {
-            padding: 20px;
-        }
+     .gallery-placeholder {
+         width: 100%;
+         height: 230px;
+         background: #f3ebe5;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         font-size: 45px;
+     }
 
-        .gallery-content h3 {
-            margin: 0 0 10px;
-            color: #4a2c1d;
-        }
+     .gallery-content {
+         padding: 20px;
+     }
 
-        .gallery-content p {
-            margin: 0;
-            color: #777777;
-            line-height: 1.6;
-            font-size: 14px;
-        }
+     .gallery-content h3 {
+         margin: 0 0 10px;
+         color: #4a2c1d;
+     }
 
-        .gallery-empty {
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 60px 20px;
-            text-align: center;
-            background: #f8f5f2;
-            border-radius: 14px;
-        }
+     .gallery-content p {
+         margin: 0;
+         color: #777777;
+         line-height: 1.6;
+         font-size: 14px;
+     }
 
-        .gallery-empty h2 {
-            color: #4a2c1d;
-            margin-bottom: 10px;
-        }
+     .gallery-empty {
+         max-width: 700px;
+         margin: 0 auto;
+         padding: 60px 20px;
+         text-align: center;
+         background: #f8f5f2;
+         border-radius: 14px;
+     }
 
-        .gallery-empty p {
-            color: #777777;
-        }
+     .gallery-empty h2 {
+         color: #4a2c1d;
+         margin-bottom: 10px;
+     }
 
-        /* =====================================================
+     .gallery-empty p {
+         color: #777777;
+     }
+
+     /* =====================================================
            FOOTER
         ====================================================== */
 
-        .public-footer {
-            background: #3d271b;
-            color: #ffffff;
-            padding: 35px 8%;
-        }
+     .public-footer {
+         background: #3d271b;
+         color: #ffffff;
+         padding: 35px 8%;
+     }
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
+     .footer-content {
+         display: flex;
+         justify-content: space-between;
+         gap: 30px;
+         flex-wrap: wrap;
+     }
 
-        .footer-content strong {
-            font-size: 17px;
-        }
+     .footer-content strong {
+         font-size: 17px;
+     }
 
-        .footer-content p {
-            color: #d7cbc3;
-            font-size: 13px;
-        }
+     .footer-content p {
+         color: #d7cbc3;
+         font-size: 13px;
+     }
 
-        .footer-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+     .footer-links {
+         display: flex;
+         gap: 18px;
+         flex-wrap: wrap;
+     }
 
-        .footer-links a {
-            color: #eaded6;
-            font-size: 13px;
-        }
+     .footer-links a {
+         color: #eaded6;
+         font-size: 13px;
+     }
 
-        .copyright {
-            border-top: 1px solid
-                rgba(255,255,255,0.15);
-            margin-top: 25px;
-            padding-top: 18px;
-            color: #c9bbb2;
-            font-size: 12px;
-        }
+     .copyright {
+         border-top: 1px solid rgba(255, 255, 255, 0.15);
+         margin-top: 25px;
+         padding-top: 18px;
+         color: #c9bbb2;
+         font-size: 12px;
+     }
 
-        /* =====================================================
+     /* =====================================================
            MOBILE
         ====================================================== */
 
-        @media (max-width: 900px) {
+     @media (max-width: 900px) {
 
-            .public-nav {
-                gap: 12px;
-            }
+         .public-nav {
+             gap: 12px;
+         }
 
-            .gallery-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
+         .gallery-grid {
+             grid-template-columns:
+                 repeat(2, 1fr);
+         }
 
-        }
+     }
 
-        @media (max-width: 650px) {
+     @media (max-width: 650px) {
 
-            .public-navbar {
-                flex-direction: column;
-                gap: 15px;
-            }
+         .public-navbar {
+             flex-direction: column;
+             gap: 15px;
+         }
 
-            .public-nav {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+         .public-nav {
+             flex-wrap: wrap;
+             justify-content: center;
+         }
 
-            .gallery-section {
-                padding: 50px 7%;
-            }
+         .gallery-section {
+             padding: 50px 7%;
+         }
 
-            .gallery-hero {
-                padding: 55px 7%;
-            }
+         .gallery-hero {
+             padding: 55px 7%;
+         }
 
-            .gallery-hero h1 {
-                font-size: 34px;
-            }
+         .gallery-hero h1 {
+             font-size: 34px;
+         }
 
-            .gallery-grid {
-                grid-template-columns: 1fr;
-            }
+         .gallery-grid {
+             grid-template-columns: 1fr;
+         }
 
-        }
+     }
+     </style>
 
-    </style>
+ </head>
 
-</head>
+ <body>
 
-<body>
-
-<!-- =========================================================
+     <!-- =========================================================
      NAVIGATION
 ========================================================== -->
 
-<header class="public-navbar">
+     <header class="public-navbar">
 
-    <div class="public-brand">
+         <div class="public-brand">
 
-        <div class="public-logo">
-            <img src="/almuni-management-system/assets/img/college-logo.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
-        </div>
+             <div class="public-logo">
+                 <img src="/almuni-management-system/assets/img/college-logo.jpg" alt="Logo"
+                     style="width: 100%; height: 100%; object-fit: cover;">
+             </div>
 
-        <div>
+             <div>
 
-        <div>
+                 <div>
 
-            <strong>
-                Alumni System
-            </strong>
-<span>
-                Taferi Mekonnen Polytechnic Technical College
-            </span>
+                     <strong>
+                         Alumni System
+                     </strong>
+                     <span>
+                         Taferi Mekonnen Polytechnic Technical College
+                     </span>
 
-        </div>
+                 </div>
 
-    </div>
-<nav class="public-nav">
-    <a href="index.php">Home</a>
-    <a href="index.php#about">About</a>
-    <a href="index.php#services">Services</a>
-    <a href="gallery.php">Gallery</a>
-    <a href="success-stories.php">Success Stories</a>
-    <a href="announcements.php">Announcements</a>
-    <a href="contact.php">Contact</a>
-    <a href="check_inquiry.php">Check Inquiry</a>
-    <a href="../auth/login.php" class="login-button">Login</a>
-</nav>
-
-    
-
-        
-
-</header>
+             </div>
+             <nav class="public-nav">
+                 <a href="index.php">Home</a>
+                 <a href="index.php#about">About</a>
+                 <a href="index.php#services">Services</a>
+                 <a href="gallery.php">Gallery</a>
+                 <a href="success-stories.php">Success Stories</a>
+                 <a href="announcements.php">Announcements</a>
+                 <a href="contact.php">Contact</a>
+                 <a href="check_inquiry.php">Check Inquiry</a>
+                 <a href="../auth/login.php" class="login-button">Login</a>
+             </nav>
+     </header>
 
 
-<!-- =========================================================
+     <!-- =========================================================
      PAGE HEADER
 ========================================================== -->
 
-<section class="gallery-hero">
+     <section class="gallery-hero">
 
-    <h1>
-        Gallery
-    </h1>
+         <h1>
+             Gallery
+         </h1>
 
-    <p>
-        Explore moments, activities and achievements
-        from the Taferi Mekonnen Polytechnic Technical
-        College alumni community.
-    </p>
+         <p>
+             Explore moments, activities and achievements
+             from the Taferi Mekonnen Polytechnic Technical
+             College alumni community.
+         </p>
 
-</section>
+     </section>
 
 
-<!-- =========================================================
+     <!-- =========================================================
      GALLERY
 ========================================================== -->
 
-<section class="gallery-section">
+     <section class="gallery-section">
 
-    <?php if ($result->num_rows > 0): ?>
+         <?php if ($result->num_rows > 0): ?>
 
-        <div class="gallery-grid">
+         <div class="gallery-grid">
 
-            <?php while (
+             <?php while (
                 $gallery = $result->fetch_assoc()
             ): ?>
 
-                <article class="gallery-card">
+             <article class="gallery-card">
 
-                    <?php
+                 <?php
                     $imagePath = trim(
                         $gallery["image_path"] ?? ""
                     );
                     ?>
 
-                    <?php if ($imagePath !== ""): ?>
+                 <?php if ($imagePath !== ""): ?>
 
-                        <img
-                            src="<?= e($imagePath) ?>"
-                            alt="<?= e($gallery["title"]) ?>"
-                            class="gallery-image"
-                        >
+                 <img src="<?= e($imagePath) ?>" alt="<?= e($gallery["title"]) ?>" class="gallery-image">
 
-                    <?php else: ?>
+                 <?php else: ?>
 
-                        <div
-                            class="gallery-placeholder"
-                            aria-label="No image available"
-                        >
-                            🖼️
-                        </div>
+                 <div class="gallery-placeholder" aria-label="No image available">
+                     🖼️
+                 </div>
 
-                    <?php endif; ?>
+                 <?php endif; ?>
 
 
-                    <div class="gallery-content">
+                 <div class="gallery-content">
 
-                        <h3>
-                            <?= e(
+                     <h3>
+                         <?= e(
                                 $gallery["title"]
                             ) ?>
-                        </h3>
+                     </h3>
 
-                        <?php if (
+                     <?php if (
                             !empty(
                                 $gallery["description"]
                             )
                         ): ?>
 
-                            <p>
-                                <?= nl2br(
+                     <p>
+                         <?= nl2br(
                                     e(
                                         $gallery[
                                             "description"
                                         ]
                                     )
                                 ) ?>
-                            </p>
+                     </p>
 
-                        <?php endif; ?>
+                     <?php endif; ?>
 
-                    </div>
+                 </div>
 
-                </article>
+             </article>
 
-            <?php endwhile; ?>
+             <?php endwhile; ?>
 
-        </div>
+         </div>
 
-    <?php else: ?>
+         <?php else: ?>
 
-        <div class="gallery-empty">
+         <div class="gallery-empty">
 
-            <h2>
-                No Gallery Items Available
-            </h2>
+             <h2>
+                 No Gallery Items Available
+             </h2>
 
-            <p>
-                There are currently no published
-                gallery items.
-            </p>
+             <p>
+                 There are currently no published
+                 gallery items.
+             </p>
 
-        </div>
+         </div>
 
-    <?php endif; ?>
+         <?php endif; ?>
 
-</section>
+     </section>
 
+     <!-- FOOTER -->
+     <footer class="public-footer">
+         <div class="footer-content">
+             <div>
+                 <strong>Alumni Management System</strong>
+                 <p>Taferi Mekonnen Polytechnic Technical College</p>
+             </div>
 
-<!-- =========================================================
-     FOOTER
-========================================================== -->
+             <div class="footer-links">
+                 <a href="index.php">Home</a>
+                 <a href="index.php#about">About</a>
+                 <a href="index.php#services">Services</a>
+                 <a href="gallery.php">Gallery</a>
+                 <a href="success-stories.php">Success Stories</a>
+                 <a href="announcements.php">Announcements</a>
+                 <a href="contact.php">Contact</a>
+                 <a href="check_inquiry.php">Check Inquiry</a>
+                 <a href="../auth/login.php">Login</a>
+             </div>
+         </div>
 
-<footer class="public-footer">
-
-    <div class="footer-content">
-
-        <div>
-
-            <strong>
-                Alumni Management System
-            </strong>
-
-            <p>
-                Taferi Mekonnen Polytechnic Technical College
-            </p>
-
-        </div>
-
-
-        <div class="footer-links">
- <a href="index.php">
-                Home
-            </a>
-
-            <a href="about.php">
-                About
-            </a>
-
-            <a href="services.php">
-                Services
-            </a>
-
-            <a href="gallery.php">
-                Gallery
-            </a>
-
-            <a href="success-stories.php">
-                Success Stories
-            </a>
-
-            <a href="announcements.php">
-                Announcements
-            </a>
-
-            <a href="contact.php">
-                Contact
-            </a>
-
-            <a href="../auth/login.php">
-                Login
-            </a>
-
-        </div>
-
-    </div>
+         <div class="copyright">
+             &copy; <?= date('Y') ?> Taferi Mekonnen Polytechnic Technical College. All rights reserved.
+         </div>
+     </footer>
 
 
-    <div class="copyright">
 
-        © <?= date("Y") ?>
 
-        Taferi Mekonnen Polytechnic Technical College.
+ </body>
 
-        All rights reserved.
-
-    </div>
-
-</footer>
-
-</body>
-
-</html>
+ </html>

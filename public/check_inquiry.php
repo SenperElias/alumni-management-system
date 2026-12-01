@@ -95,596 +95,591 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 ?>
 
-<!DOCTYPE html>
+ <!DOCTYPE html>
 
-<html lang="en">
+ <html lang="en">
 
-<head>
+ <head>
 
-    <meta charset="UTF-8">
+     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        Check Inquiry |
-        <?= e(SITE_NAME) ?>
-    </title>
+     <title>
+         Check Inquiry |
+         <?= e(SITE_NAME) ?>
+     </title>
 
-    <link
-        rel="stylesheet"
-        href="assets/css/style.css"
-    >
+     <link rel="stylesheet" href="assets/css/style.css">
 
-    <style>
+     <style>
+     * {
+         box-sizing: border-box;
+     }
 
-        * {
-            box-sizing: border-box;
-        }
+     body {
+         margin: 0;
+         font-family:
+             Arial,
+             Helvetica,
+             sans-serif;
+         color: #3f2a20;
+         background: #ffffff;
+     }
 
-        body {
-            margin: 0;
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-            color: #3f2a20;
-            background: #ffffff;
-        }
+     a {
+         text-decoration: none;
+     }
 
-        a {
-            text-decoration: none;
-        }
-
-        /* -------------------------------------------------
+     /* -------------------------------------------------
            NAVBAR
         ------------------------------------------------- */
 
-        .public-navbar {
-            width: 100%;
-            background: #ffffff;
-            border-bottom: 1px solid #eeeeee;
-            padding: 16px 6%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-            z-index: 10;
-        }
+     /* =========================================
+           NAVIGATION
+           ========================================= */
+     .public-navbar {
+         width: 100%;
+         min-height: 74px;
+         padding: 12px 5%;
+         background: #ffffff;
+         border-bottom: 1px solid var(--border);
+         display: flex;
+         align-items: center;
+         justify-content: space-between;
+         gap: 16px;
+         position: sticky;
+         top: 0;
+         z-index: 1000;
+     }
 
-        .public-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+     .public-brand {
+         display: flex;
+         align-items: center;
+         gap: 10px;
+         flex-shrink: 0;
+     }
 
-        .public-logo {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: #7a4b2a;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
+     .public-logo {
+         width: 44px;
+         height: 44px;
+         border-radius: 10px;
+         overflow: hidden;
+         background: var(--cream);
+         flex-shrink: 0;
+     }
 
-        .public-brand strong {
-            display: block;
-            color: #4a2c1d;
-            font-size: 17px;
-        }
+     .public-logo img {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+     }
 
-        .public-brand span {
-            display: block;
-            color: #888888;
-            font-size: 12px;
-            margin-top: 2px;
-        }
+     .public-brand strong {
+         display: block;
+         color: var(--dark-brown);
+         font-size: 16px;
+         line-height: 1.2;
+     }
 
-        .public-nav {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
+     .public-brand span {
+         display: block;
+         color: var(--muted);
+         font-size: 11px;
+         margin-top: 2px;
+     }
 
-        .public-nav a {
-            color: #555555;
-            font-size: 14px;
-            font-weight: 600;
-        }
+     .public-nav {
+         display: flex;
+         align-items: center;
+         justify-content: flex-end;
+         gap: 16px;
+         flex-wrap: nowrap;
+     }
 
-        .public-nav a:hover {
-            color: #7a4b2a;
-        }
- .login-button {
-            background: #7a4b2a !important;
-            color: #ffffff !important;
-            padding: 10px 17px;
-            border-radius: 8px;
-        }
+     .public-nav a {
+         color: var(--text);
+         font-size: 13px;
+         font-weight: 600;
+         white-space: nowrap;
+         transition: color 0.2s ease, background-color 0.2s ease;
+     }
 
-        /* -------------------------------------------------
+     .public-nav a:hover {
+         color: var(--primary-brown);
+     }
+
+     .public-nav .login-button {
+         background: #7a4b2a;
+         color: #ffffff;
+         padding: 9px 18px;
+         border-radius: 7px;
+         margin-left: 4px;
+     }
+
+     .public-nav .login-button:hover {
+         background: var(--dark-brown);
+         color: #ffffff;
+     }
+
+
+     /* -------------------------------------------------
            PAGE
         ------------------------------------------------- */
 
-        .page-wrapper {
-            max-width: 850px;
-            margin: 60px auto;
-            padding: 0 25px;
-        }
+     .page-wrapper {
+         max-width: 850px;
+         margin: 60px auto;
+         padding: 0 25px;
+     }
 
-        .page-heading {
-            text-align: center;
-            margin-bottom: 35px;
-        }
+     .page-heading {
+         text-align: center;
+         margin-bottom: 35px;
+     }
 
-        .page-heading h1 {
-            margin: 0 0 12px;
-            color: #4a2c1d;
-            font-size: 36px;
-        }
+     .page-heading h1 {
+         margin: 0 0 12px;
+         color: #4a2c1d;
+         font-size: 36px;
+     }
 
-        .page-heading p {
-            color: #777777;
-            line-height: 1.7;
-        }
+     .page-heading p {
+         color: #777777;
+         line-height: 1.7;
+     }
 
-        .inquiry-card {
-            background: #ffffff;
-            border: 1px solid #eeeeee;
-            border-radius: 14px;
-            padding: 30px;
-            box-shadow:
-                0 5px 20px
-                rgba(0, 0, 0, 0.05);
-            margin-bottom: 25px;
-        }
+     .inquiry-card {
+         background: #ffffff;
+         border: 1px solid #eeeeee;
+         border-radius: 14px;
+         padding: 30px;
+         box-shadow:
+             0 5px 20px rgba(0, 0, 0, 0.05);
+         margin-bottom: 25px;
+     }
 
-        .inquiry-card h2 {
-            margin-top: 0;
-            color: #4a2c1d;
-        }
+     .inquiry-card h2 {
+         margin-top: 0;
+         color: #4a2c1d;
+     }
 
-        /* -------------------------------------------------
+     /* -------------------------------------------------
            FORM
         ------------------------------------------------- */
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+     .form-group {
+         margin-bottom: 20px;
+     }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
-            color: #4a2c1d;
-            font-weight: 600;
-            font-size: 14px;
-        }
+     .form-group label {
+         display: block;
+         margin-bottom: 7px;
+         color: #4a2c1d;
+         font-weight: 600;
+         font-size: 14px;
+     }
 
-        .form-group input {
-            width: 100%;
-            padding: 12px 13px;
-            border: 1px solid #dddddd;
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 14px;
-        }
+     .form-group input {
+         width: 100%;
+         padding: 12px 13px;
+         border: 1px solid #dddddd;
+         border-radius: 8px;
+         font-family: inherit;
+         font-size: 14px;
+     }
 
-        .form-group input:focus {
-            outline: none;
-            border-color: #8b5e3c;
-        }
+     .form-group input:focus {
+         outline: none;
+         border-color: #8b5e3c;
+     }
 
-        .check-button {
-            border: none;
-            padding: 12px 20px;
-            border-radius: 8px;
-            background: #7a4b2a;
-            color: #ffffff;
-            font-weight: 600;
-            cursor: pointer;
-        }
+     .check-button {
+         border: none;
+         padding: 12px 20px;
+         border-radius: 8px;
+         background: #7a4b2a;
+         color: #ffffff;
+         font-weight: 600;
+         cursor: pointer;
+     }
 
-        .check-button:hover {
-            background: #5f3921;
-        }
+     .check-button:hover {
+         background: #5f3921;
+     }
 
-        /* -------------------------------------------------
+     /* -------------------------------------------------
            ALERT
         ------------------------------------------------- */
 
-        .alert-error {
-            padding: 14px 16px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            background: #ffebee;
-            color: #b71c1c;
-            border: 1px solid #ffcdd2;
-        }
+     .alert-error {
+         padding: 14px 16px;
+         margin-bottom: 20px;
+         border-radius: 8px;
+         background: #ffebee;
+         color: #b71c1c;
+         border: 1px solid #ffcdd2;
+     }
 
-        /* -------------------------------------------------
+     /* -------------------------------------------------
            INQUIRY RESULT
         ------------------------------------------------- */
 
-        .result-card {
-            background: #ffffff;
-            border: 1px solid #eeeeee;
-            border-radius: 14px;
-            padding: 30px;
-            box-shadow:
-                0 5px 20px
-                rgba(0, 0, 0, 0.05);
-        }
+     .result-card {
+         background: #ffffff;
+         border: 1px solid #eeeeee;
+         border-radius: 14px;
+         padding: 30px;
+         box-shadow:
+             0 5px 20px rgba(0, 0, 0, 0.05);
+     }
 
-        .result-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 20px;
-            margin-bottom: 25px;
-        }
+     .result-header {
+         display: flex;
+         justify-content: space-between;
+         align-items: flex-start;
+         gap: 20px;
+         margin-bottom: 25px;
+     }
 
-        .result-header h2 {
-            margin: 0 0 8px;
-            color: #4a2c1d;
-        }
+     .result-header h2 {
+         margin: 0 0 8px;
+         color: #4a2c1d;
+     }
 
-        .result-header p {
-            margin: 0;
-            color: #777777;
-        }
+     .result-header p {
+         margin: 0;
+         color: #777777;
+     }
 
-        .status-badge {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: capitalize;
-            white-space: nowrap;
-        }
+     .status-badge {
+         display: inline-block;
+         padding: 7px 12px;
+         border-radius: 6px;
+         font-size: 13px;
+         font-weight: 700;
+         text-transform: capitalize;
+         white-space: nowrap;
+     }
 
-        .status-new {
-            background: #fff3cd;
-            color: #856404;
-        }
+     .status-new {
+         background: #fff3cd;
+         color: #856404;
+     }
 
-        .status-read {
-            background: #e8f0fe;
-            color: #2457a6;
-        }
+     .status-read {
+         background: #e8f0fe;
+         color: #2457a6;
+     }
 
-        .status-responded {
-            background: #e8f5e9;
-            color: #2e7d32;
-        }
+     .status-responded {
+         background: #e8f5e9;
+         color: #2e7d32;
+     }
 
-        .status-closed {
-            background: #eeeeee;
-            color: #555555;
-        }
- .info-grid {
-            display: grid;
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-        }
+     .status-closed {
+         background: #eeeeee;
+         color: #555555;
+     }
 
-        .info-item {
-            padding: 15px;
-            background: #faf8f6;
-            border-radius: 8px;
-        }
+     .info-grid {
+         display: grid;
+         grid-template-columns:
+             repeat(2, minmax(0, 1fr));
+         gap: 15px;
+         margin-bottom: 25px;
+     }
 
-        .info-item span {
-            display: block;
-            color: #777777;
-            font-size: 13px;
-            margin-bottom: 5px;
-        }
+     .info-item {
+         padding: 15px;
+         background: #faf8f6;
+         border-radius: 8px;
+     }
 
-        .info-item strong {
-            color: #333333;
-        }
+     .info-item span {
+         display: block;
+         color: #777777;
+         font-size: 13px;
+         margin-bottom: 5px;
+     }
 
-        .content-section {
-            margin-top: 25px;
-        }
+     .info-item strong {
+         color: #333333;
+     }
 
-        .content-section h3 {
-            color: #4a2c1d;
-            margin-bottom: 10px;
-        }
+     .content-section {
+         margin-top: 25px;
+     }
 
-        .message-box {
-            padding: 18px;
-            background: #faf8f6;
-            border-radius: 8px;
-            line-height: 1.7;
-            color: #444444;
-        }
+     .content-section h3 {
+         color: #4a2c1d;
+         margin-bottom: 10px;
+     }
 
-        .response-box {
-            padding: 18px;
-            background: #f3ebe5;
-            border-left: 4px solid #7a4b2a;
-            border-radius: 8px;
-            line-height: 1.7;
-            color: #4a2c1d;
-        }
+     .message-box {
+         padding: 18px;
+         background: #faf8f6;
+         border-radius: 8px;
+         line-height: 1.7;
+         color: #444444;
+     }
 
-        .waiting-box {
-            padding: 18px;
-            background: #fff7e6;
-            border: 1px solid #ead49a;
-            border-radius: 8px;
-            color: #805b00;
-            line-height: 1.6;
-        }
+     .response-box {
+         padding: 18px;
+         background: #f3ebe5;
+         border-left: 4px solid #7a4b2a;
+         border-radius: 8px;
+         line-height: 1.7;
+         color: #4a2c1d;
+     }
 
-        .new-search {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 11px 18px;
-            border: 1px solid #8b5e3c;
-            border-radius: 8px;
-            color: #8b5e3c;
-            font-weight: 600;
-        }
+     .waiting-box {
+         padding: 18px;
+         background: #fff7e6;
+         border: 1px solid #ead49a;
+         border-radius: 8px;
+         color: #805b00;
+         line-height: 1.6;
+     }
 
-        .new-search:hover {
-            background: #8b5e3c;
-            color: #ffffff;
-        }
+     .new-search {
+         display: inline-block;
+         margin-top: 25px;
+         padding: 11px 18px;
+         border: 1px solid #8b5e3c;
+         border-radius: 8px;
+         color: #8b5e3c;
+         font-weight: 600;
+     }
 
-        /* -------------------------------------------------
+     .new-search:hover {
+         background: #8b5e3c;
+         color: #ffffff;
+     }
+
+     /* -------------------------------------------------
            FOOTER
         ------------------------------------------------- */
 
-        .public-footer {
-            background: #3d271b;
-            color: #ffffff;
-            padding: 35px 8%;
-            margin-top: 60px;
-        }
+     .public-footer {
+         background: #3d271b;
+         color: #ffffff;
+         padding: 35px 8%;
+         margin-top: 60px;
+     }
 
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
+     .footer-content {
+         display: flex;
+         justify-content: space-between;
+         gap: 30px;
+         flex-wrap: wrap;
+     }
 
-        .footer-content strong {
-            font-size: 17px;
-        }
+     .footer-content strong {
+         font-size: 17px;
+     }
 
-        .footer-content p {
-            color: #d7cbc3;
-            font-size: 13px;
-        }
+     .footer-content p {
+         color: #d7cbc3;
+         font-size: 13px;
+     }
 
-        .footer-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
+     .footer-links {
+         display: flex;
+         gap: 18px;
+         flex-wrap: wrap;
+     }
 
-        .footer-links a {
-            color: #eaded6;
-            font-size: 13px;
-        }
+     .footer-links a {
+         color: #eaded6;
+         font-size: 13px;
+     }
 
-        .copyright {
-            border-top: 1px solid
-                rgba(255,255,255,0.15);
-            margin-top: 25px;
-            padding-top: 18px;
-            color: #c9bbb2;
-            font-size: 12px;
-        }
+     .copyright {
+         border-top: 1px solid rgba(255, 255, 255, 0.15);
+         margin-top: 25px;
+         padding-top: 18px;
+         color: #c9bbb2;
+         font-size: 12px;
+     }
 
-        /* -------------------------------------------------
+     /* -------------------------------------------------
            MOBILE
         ------------------------------------------------- */
 
-        @media (max-width: 650px) {
+     @media (max-width: 650px) {
 
-            .public-navbar {
-                flex-direction: column;
-                gap: 15px;
-            }
+         .public-navbar {
+             flex-direction: column;
+             gap: 15px;
+         }
 
-            .public-nav {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
+         .public-nav {
+             flex-wrap: wrap;
+             justify-content: center;
+         }
 
-            .page-wrapper {
-                margin: 40px auto;
-                padding: 0 15px;
-            }
+         .page-wrapper {
+             margin: 40px auto;
+             padding: 0 15px;
+         }
 
-            .page-heading h1 {
-                font-size: 30px;
-            }
+         .page-heading h1 {
+             font-size: 30px;
+         }
 
-            .inquiry-card,
-            .result-card {
-                padding: 20px;
-            }
+         .inquiry-card,
+         .result-card {
+             padding: 20px;
+         }
 
-            .result-header {
-                flex-direction: column;
-            }
+         .result-header {
+             flex-direction: column;
+         }
 
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
+         .info-grid {
+             grid-template-columns: 1fr;
+         }
 
-        }
+     }
+     </style>
 
-    </style>
+ </head>
 
-</head>
-
-<body>
+ <body>
 
 
-<!-- =================================================
+     <!-- =================================================
      NAVIGATION
 ================================================== -->
 
-<header class="public-navbar">
+     <header class="public-navbar">
 
-    <div class="public-brand">
+         <div class="public-brand">
 
-               <div class="public-logo">
-            <img src="/almuni-management-system/assets/img/college-logo.jpg" alt="Logo" style="width: 100%; height: 100%; object-fit: cover;">
-        </div>
+             <div class="public-logo">
+                 <img src="/almuni-management-system/assets/img/college-logo.jpg" alt="Logo"
+                     style="width: 100%; height: 100%; object-fit: cover;">
+             </div>
 
-        <div>
+             <div>
 
-        <div>
+                 <div>
 
-            <strong>
-                Alumni System
-            </strong>
- <span>
-                Taferi Mekonnen Polytechnic Technical College
-            </span>
+                     <strong>
+                         Alumni System
+                     </strong>
+                     <span>
+                         Taferi Mekonnen Polytechnic Technical College
+                     </span>
 
-        </div>
+                 </div>
 
-    </div>
-<nav class="public-nav">
-    <a href="index.php">Home</a>
-    <a href="index.php#about">About</a>
-    <a href="index.php#services">Services</a>
-    <a href="gallery.php">Gallery</a>
-    <a href="success-stories.php">Success Stories</a>
-    <a href="announcements.php">Announcements</a>
-    <a href="contact.php">Contact</a>
-    <a href="check_inquiry.php">Check Inquiry</a>
-    <a href="../auth/login.php" class="login-button">Login</a>
-</nav>
-
-    
-        
-
-</header>
+             </div>
+             <nav class="public-nav">
+                 <a href="index.php">Home</a>
+                 <a href="index.php#about">About</a>
+                 <a href="index.php#services">Services</a>
+                 <a href="gallery.php">Gallery</a>
+                 <a href="success-stories.php">Success Stories</a>
+                 <a href="announcements.php">Announcements</a>
+                 <a href="contact.php">Contact</a>
+                 <a href="check_inquiry.php">Check Inquiry</a>
+                 <a href="../auth/login.php" class="login-button">Login</a>
+             </nav>
 
 
-<!-- =================================================
+
+
+     </header>
+
+
+     <!-- =================================================
      MAIN CONTENT
 ================================================== -->
 
-<main class="page-wrapper">
+     <main class="page-wrapper">
 
 
-    <div class="page-heading">
+         <div class="page-heading">
 
-        <h1>
-            Check Your Inquiry
-        </h1>
+             <h1>
+                 Check Your Inquiry
+             </h1>
 
-        <p>
-            Enter the Inquiry ID and email address
-            you used when submitting your contact form
-            to view your inquiry and any response from
-            the administrator.
-        </p>
+             <p>
+                 Enter the Inquiry ID and email address
+                 you used when submitting your contact form
+                 to view your inquiry and any response from
+                 the administrator.
+             </p>
 
-    </div>
+         </div>
 
 
-    <!-- =================================================
+         <!-- =================================================
          SEARCH FORM
     ================================================== -->
 
-    <div class="inquiry-card">
+         <div class="inquiry-card">
 
-        <h2>
-            Find Your Inquiry
-        </h2>
+             <h2>
+                 Find Your Inquiry
+             </h2>
 
-        <?php if ($error !== ""): ?>
+             <?php if ($error !== ""): ?>
 
-            <div class="alert-error">
+             <div class="alert-error">
 
-                <?= e($error) ?>
+                 <?= e($error) ?>
 
-            </div>
+             </div>
 
-        <?php endif; ?>
-
-
-        <form
-            method="POST"
-            action=""
-        >
-
-            <div class="form-group">
-
-                <label for="inquiry_id">
-                    Inquiry ID
-                </label>
-
-                <input
-                    type="number"
-                    id="inquiry_id"
-                    name="inquiry_id"
-                    placeholder="e.g. 15"
-                    value="<?= e($inquiry_id) ?>"
-                    min="1"
-                    required
-                >
-
-            </div>
+             <?php endif; ?>
 
 
-            <div class="form-group">
+             <form method="POST" action="">
 
-                <label for="email">
-                    Email Address
-                </label>
+                 <div class="form-group">
 
-                <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="Enter the email you used"
-                    value="<?= e($email) ?>"
-                    required
-                >
+                     <label for="inquiry_id">
+                         Inquiry ID
+                     </label>
 
-            </div>
+                     <input type="number" id="inquiry_id" name="inquiry_id" placeholder="e.g. 15"
+                         value="<?= e($inquiry_id) ?>" min="1" required>
+
+                 </div>
 
 
-            <button
-                type="submit"
-                class="check-button"
-            >
-                Check Inquiry
-            </button>
+                 <div class="form-group">
 
-        </form>
+                     <label for="email">
+                         Email Address
+                     </label>
 
-    </div>
+                     <input type="email" id="email" name="email" placeholder="Enter the email you used"
+                         value="<?= e($email) ?>" required>
+
+                 </div>
 
 
-    <!-- =================================================
+                 <button type="submit" class="check-button">
+                     Check Inquiry
+                 </button>
+
+             </form>
+
+         </div>
+
+
+         <!-- =================================================
          RESULT
     ================================================== -->
 
-    <?php if ($inquiry !== null): ?>
+         <?php if ($inquiry !== null): ?>
 
-        <?php
+         <?php
 
         $status = strtolower(
             trim(
@@ -694,100 +689,98 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         ?>
 
-        <div class="result-card">
+         <div class="result-card">
 
 
-            <div class="result-header">
+             <div class="result-header">
 
-                <div>
+                 <div>
 
-                    <h2>
-                        <?= e(
+                     <h2>
+                         <?= e(
                             $inquiry["subject"]
                         ) ?>
-                    </h2>
+                     </h2>
 
-                    <p>
-                        Inquiry #<?= (int)
+                     <p>
+                         Inquiry #<?= (int)
                             $inquiry["inquiry_id"] ?>
-                    </p>
+                     </p>
 
-                </div>
+                 </div>
 
 
-                <span
-                    class="
+                 <span class="
                         status-badge
                         status-<?= e($status) ?>
-                    "
-                >
+                    ">
 
-                    <?= e(
+                     <?= e(
                         $inquiry["status"]
                     ) ?>
 
-                </span>
+                 </span>
 
-            </div>
+             </div>
 
 
-            <!-- INFORMATION -->
+             <!-- INFORMATION -->
 
-            <div class="info-grid">
- <div class="info-item">
+             <div class="info-grid">
+                 <div class="info-item">
 
-                    <span>
-                        Name
-                    </span>
+                     <span>
+                         Name
+                     </span>
 
-                    <strong>
-                        <?= e(
+                     <strong>
+                         <?= e(
                             $inquiry["name"]
                         ) ?>
-                    </strong>
+                     </strong>
 
-                </div>
+                 </div>
 
 
-                <div class="info-item">
+                 <div class="info-item">
 
-                    <span>
-                        Email
-                    </span>
+                     <span>
+                         Email
+                     </span>
 
-                    <strong>
-                        <?= e(
+                     <strong>
+                         <?= e(
                             $inquiry["email"]
                         ) ?>
-                    </strong>
+                     </strong>
 
-                </div>
+                 </div>
 
 
-                <div class="info-item">
+                 <div class="info-item">
 
-                    <span>
-                        Submitted
-                    </span>
+                     <span>
+                         Submitted
+                     </span>
 
-                    <strong>
-                        <?= e(
+                     <strong>
+                         <?= e(
                             $inquiry["created_at"]
                         ) ?>
-                    </strong>
+                     </strong>
 
-                </div>
+                 </div>
 
 
-                <div class="info-item">
+                 <div class="info-item">
 
-                    <span>
-                        Responded
-                    </span>
+                     <span>
+                         Responded
+                     </span>
 
-                    <strong>
+                     <strong>
 
-                        <?php
+                         <?php
 
                         if (
                             empty(
@@ -807,165 +800,162 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
                         ?>
 
-                    </strong>
+                     </strong>
 
-                </div>
+                 </div>
 
-            </div>
+             </div>
 
 
-            <!-- ORIGINAL MESSAGE -->
+             <!-- ORIGINAL MESSAGE -->
 
-            <div class="content-section">
+             <div class="content-section">
 
-                <h3>
-                    Your Message
-                </h3>
+                 <h3>
+                     Your Message
+                 </h3>
 
-                <div class="message-box">
+                 <div class="message-box">
 
-                    <?= nl2br(
+                     <?= nl2br(
                         e(
                             $inquiry["message"]
                         )
                     ) ?>
 
-                </div>
+                 </div>
 
-            </div>
-
-
-            <!-- ADMIN RESPONSE -->
-
-            <div class="content-section">
-
-                <h3>
-                    Administrator Response
-                </h3>
+             </div>
 
 
-                <?php if (
+             <!-- ADMIN RESPONSE -->
+
+             <div class="content-section">
+
+                 <h3>
+                     Administrator Response
+                 </h3>
+
+
+                 <?php if (
                     !empty(
                         $inquiry["admin_response"]
                     )
                 ): ?>
 
-                    <div class="response-box">
+                 <div class="response-box">
 
-                        <?= nl2br(
+                     <?= nl2br(
                             e(
                                 $inquiry["admin_response"]
                             )
                         ) ?>
 
-                    </div>
+                 </div>
 
-                <?php else: ?>
+                 <?php else: ?>
 
-                    <div class="waiting-box">
+                 <div class="waiting-box">
 
-                        Your inquiry has been received.
-                        The administrator has not responded
-                        yet. Please check again later.
+                     Your inquiry has been received.
+                     The administrator has not responded
+                     yet. Please check again later.
 
-                    </div>
+                 </div>
 
-                <?php endif; ?>
+                 <?php endif; ?>
 
-            </div>
-
-
-            <a
-                href="check_inquiry.php"
-                class="new-search"
-            >
-                Check Another Inquiry
-            </a>
-
-        </div>
-
-    <?php endif; ?>
+             </div>
 
 
-</main>
+             <a href="check_inquiry.php" class="new-search">
+                 Check Another Inquiry
+             </a>
+
+         </div>
+
+         <?php endif; ?>
 
 
-<!-- =================================================
+     </main>
+
+
+     <!-- =================================================
      FOOTER
 ================================================== -->
 
-<footer class="public-footer">
+     <footer class="public-footer">
 
-    <div class="footer-content">
+         <div class="footer-content">
 
-        <div>
+             <div>
 
-            <strong>
-                Alumni Management System
-            </strong>
+                 <strong>
+                     Alumni Management System
+                 </strong>
 
-            <p>
-                Taferi Mekonnen Polytechnic Technical College
-            </p>
+                 <p>
+                     Taferi Mekonnen Polytechnic Technical College
+                 </p>
 
-        </div>
-
-
-        <div class="footer-links">
-
-            <a href="index.php">
-                Home
-            </a>
-
-            <a href="about.php">
-                About
-            </a>
-
-            <a href="services.php">
-                Services
-            </a>
-
-            <a href="gallery.php">
-                Gallery
-            </a>
-
-            <a href="success_stories.php">
-                Success Stories
-            </a>
- <a href="announcements.php">
-                Announcements
-            </a>
-
-            <a href="contact.php">
-                Contact
-            </a>
-
-            <a href="check_inquiry.php">
-                Check Inquiry
-            </a>
-
-            <a href="../auth/login.php">
-                Login
-            </a>
-
-        </div>
-
-    </div>
+             </div>
 
 
-    <div class="copyright">
+             <div class="footer-links">
 
-        © <?= date("Y") ?>
+                 <a href="index.php">
+                     Home
+                 </a>
 
-        Taferi Mekonnen Polytechnic Technical College.
+                 <a href="about.php">
+                     About
+                 </a>
 
-        All rights reserved.
+                 <a href="services.php">
+                     Services
+                 </a>
 
-    </div>
+                 <a href="gallery.php">
+                     Gallery
+                 </a>
 
-</footer>
+                 <a href="success_stories.php">
+                     Success Stories
+                 </a>
+                 <a href="announcements.php">
+                     Announcements
+                 </a>
+
+                 <a href="contact.php">
+                     Contact
+                 </a>
+
+                 <a href="check_inquiry.php">
+                     Check Inquiry
+                 </a>
+
+                 <a href="../auth/login.php">
+                     Login
+                 </a>
+
+             </div>
+
+         </div>
 
 
-</body>
+         <div class="copyright">
 
-</html>
+             © <?= date("Y") ?>
+
+             Taferi Mekonnen Polytechnic Technical College.
+
+             All rights reserved.
+
+         </div>
+
+     </footer>
+
+
+ </body>
+
+ </html>
